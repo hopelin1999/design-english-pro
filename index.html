@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design English Pro｜室內設計英文工具</title>
+
+  <!-- ══ PWA & iOS Meta Tags ══ -->
+  <meta name="theme-color" content="#1c2b3a">
+  <meta name="application-name" content="設計英文">
+  <meta name="description" content="室內設計專業英文學習工具">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="設計英文">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="manifest" href="manifest.json">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#f0f3f7;
+  --sidebar:#1c2b3a;
+  --sidebar-hover:rgba(255,255,255,.07);
+  --accent:#4a8ab5;
+  --accent-light:#e8f2fa;
+  --accent-dark:#3a6f94;
+  --white:#ffffff;
+  --gray50:#f8fafc;
+  --gray100:#eef1f6;
+  --gray200:#dde3ea;
+  --gray400:#8a97a8;
+  --gray600:#4e5d6e;
+  --gray800:#1c2b3a;
+  --green:#2a9d6a;
+  --green-bg:#e6f7f0;
+  --red:#c0392b;
+  --red-bg:#fdf0ef;
+  --gold:#b8922a;
+  --gold-bg:#fdf6e3;
+  --sidebar-w:248px;
+  --radius:10px;
+  --shadow:0 2px 8px rgba(28,43,58,.10);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;background:var(--bg);color:var(--gray800);display:flex;min-height:100vh;font-size:14px;}
+
+/* ── Sidebar ── */
+#sidebar{width:var(--sidebar-w);background:var(--sidebar);min-height:100vh;position:fixed;top:0;left:0;display:flex;flex-direction:column;z-index:100;}
+.sb-logo{padding:22px 18px 16px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sb-logo h1{color:#fff;font-size:13px;font-weight:700;letter-spacing:.2px;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.sb-logo p{color:rgba(255,255,255,.4);font-size:11px;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#nav{flex:1;padding:10px 0;}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 18px;color:rgba(255,255,255,.55);cursor:pointer;transition:all .15s;font-size:12.5px;border-left:3px solid transparent;user-select:none;overflow:hidden;}
+.ni span:not(.ni-icon){white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.ni:hover{background:var(--sidebar-hover);color:rgba(255,255,255,.9);}
+.ni.active{background:rgba(74,138,181,.18);color:#fff;border-left-color:var(--accent);}
+.ni-icon{font-size:15px;width:18px;text-align:center;flex-shrink:0;}
+.ni-badge{margin-left:auto;background:var(--accent);color:#fff;font-size:10px;font-weight:700;padding:1px 6px;border-radius:10px;}
+.sb-footer{padding:14px 18px;border-top:1px solid rgba(255,255,255,.08);}
+.sb-footer p{color:rgba(255,255,255,.3);font-size:11px;line-height:1.6;}
+
+/* ── Main ── */
+#main{margin-left:var(--sidebar-w);flex:1;}
+.section{display:none;padding:28px 32px;animation:fi .25s;}
+.section.active{display:block;}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.ph{margin-bottom:24px;}
+.ph h2{font-size:20px;font-weight:700;color:var(--gray800);display:flex;align-items:center;gap:8px;}
+.ph p{color:var(--gray600);font-size:13px;margin-top:5px;line-height:1.6;}
+.ph-sub{font-size:12px;color:var(--gray400);font-weight:400;margin-left:4px;}
+
+/* ── Cards & Layout ── */
+.card{background:var(--white);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+
+/* ── Buttons ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;transition:all .15s;}
+.btn-primary{background:var(--accent);color:#fff;}
+.btn-primary:hover{background:var(--accent-dark);}
+.btn-ghost{background:transparent;color:var(--gray600);border:1.5px solid var(--gray200);}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent);}
+.btn-sm{padding:5px 12px;font-size:12px;}
+.btn-icon{background:var(--gray100);border:none;cursor:pointer;border-radius:6px;padding:5px 8px;font-size:13px;transition:background .15s;}
+.btn-icon:hover{background:var(--gray200);}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:11px;font-weight:600;}
+.tag-m{background:#e8f2fa;color:#2a6090;}
+.tag-s{background:#fdf6e3;color:#8a6520;}
+.tag-c{background:#f0eafa;color:#6a3d9a;}
+.tag-sf{background:#e6f7f0;color:#1a6b45;}
+.tag-co{background:#fdecea;color:#8b2020;}
+.tag-cm{background:#f0f3f7;color:#4e5d6e;}
+
+/* ── MODULE 1: VOCAB ── */
+#v-controls{display:flex;gap:10px;margin-bottom:18px;flex-wrap:wrap;align-items:center;}
+#v-search{flex:1;min-width:160px;padding:8px 13px;border:1.5px solid var(--gray200);border-radius:8px;font-size:13px;outline:none;background:#fff;}
+#v-search:focus{border-color:var(--accent);}
+.fbtns{display:flex;gap:6px;flex-wrap:wrap;}
+.fb{padding:5px 13px;border-radius:16px;border:1.5px solid var(--gray200);background:#fff;font-size:12px;cursor:pointer;font-weight:600;transition:all .15s;color:var(--gray600);}
+.fb.active{border-color:var(--accent);background:var(--accent);color:#fff;}
+#v-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;}
+.vc{background:#fff;border-radius:var(--radius);padding:15px;box-shadow:var(--shadow);border:1.5px solid transparent;transition:all .2s;}
+.vc:hover{border-color:var(--accent);box-shadow:0 4px 16px rgba(74,138,181,.15);}
+.vc.faved{border-color:var(--accent);background:var(--accent-light);}
+.vc-en{font-size:15px;font-weight:700;color:var(--gray800);font-family:'Courier New',monospace;}
+.vc-zh{font-size:12px;color:var(--gray600);margin-top:4px;}
+.vc-ex{font-size:12px;color:var(--gray400);margin-top:8px;line-height:1.7;border-top:1px solid var(--gray100);padding-top:8px;font-style:italic;}
+.vc-ft{display:flex;gap:6px;margin-top:10px;align-items:center;}
+.fav-btn{margin-left:auto;background:none;border:none;cursor:pointer;font-size:17px;line-height:1;transition:transform .15s;}
+.fav-btn:hover{transform:scale(1.2);}
+#v-count{color:var(--gray400);font-size:12px;margin-left:auto;}
+
+/* ── MODULE 2: PHRASES ── */
+.stabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.stab{padding:7px 14px;border-radius:8px;border:1.5px solid var(--gray200);background:#fff;font-size:12px;cursor:pointer;font-weight:600;transition:all .15s;color:var(--gray600);}
+.stab.active{background:var(--sidebar);color:#fff;border-color:var(--sidebar);}
+.plist{display:flex;flex-direction:column;gap:10px;}
+.pi{background:#fff;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);border-left:3px solid var(--accent);}
+.pi-en{font-size:14px;font-weight:700;color:var(--gray800);font-family:'Courier New',monospace;line-height:1.6;}
+.pi-zh{font-size:12px;color:var(--gray600);margin-top:5px;}
+.pi-note{font-size:11px;color:var(--accent);margin-top:5px;}
+.pi-actions{display:flex;gap:6px;margin-top:10px;align-items:center;}
+.copy-btn{margin-left:auto;padding:4px 10px;border-radius:6px;background:var(--gray100);border:none;cursor:pointer;font-size:11px;color:var(--gray600);transition:all .15s;}
+.copy-btn:hover{background:var(--accent);color:#fff;}
+
+/* ── MODULE 3: READING ── */
+.anav{display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap;}
+.abtn{padding:8px 14px;border-radius:8px;border:1.5px solid var(--gray200);background:#fff;font-size:12px;cursor:pointer;font-weight:600;transition:all .15s;text-align:left;color:var(--gray600);}
+.abtn small{display:block;font-size:10px;opacity:.7;margin-top:1px;}
+.abtn.active{background:var(--sidebar);color:#fff;border-color:var(--sidebar);}
+#art-area{background:#fff;border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);}
+#art-title{font-size:19px;font-weight:700;color:var(--gray800);margin-bottom:5px;}
+#art-meta{font-size:11px;color:var(--gray400);margin-bottom:18px;display:flex;gap:14px;}
+#art-body{font-size:14px;line-height:2;color:var(--gray800);}
+#art-body p{margin-bottom:14px;}
+.cw{cursor:pointer;border-bottom:2px dashed #b8d4ec;border-radius:2px;transition:all .15s;}
+.cw:hover{background:var(--accent-light);border-bottom-color:var(--accent);}
+#wpop{position:fixed;background:var(--sidebar);color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;pointer-events:none;z-index:999;display:none;max-width:220px;box-shadow:0 6px 24px rgba(0,0,0,.25);}
+#wpop strong{color:#7ec8f0;display:block;font-size:15px;font-family:'Courier New',monospace;}
+.quiz-sec{margin-top:24px;border-top:1px solid var(--gray100);padding-top:20px;}
+.quiz-sec h3{font-size:15px;font-weight:700;color:var(--gray800);margin-bottom:14px;}
+.qq{margin-bottom:16px;}
+.qq p{font-size:13px;margin-bottom:8px;font-weight:600;}
+.qopts label{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:7px;border:1.5px solid var(--gray200);margin-bottom:5px;cursor:pointer;font-size:13px;transition:all .15s;}
+.qopts label:hover{border-color:var(--accent);}
+.qopts input[type=radio]{accent-color:var(--accent);}
+.qopts label.correct{background:var(--green-bg);border-color:var(--green);color:#1a5c3a;}
+.qopts label.wrong{background:var(--red-bg);border-color:var(--red);color:#8b1a1a;}
+#qresult{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:13px;font-weight:600;display:none;}
+
+/* ── MODULE 4: VOCAB QUIZ ── */
+.quiz-modes{display:flex;gap:10px;margin-bottom:22px;}
+.qm-btn{padding:9px 20px;border-radius:8px;border:1.5px solid var(--gray200);background:#fff;font-size:13px;cursor:pointer;font-weight:600;color:var(--gray600);transition:all .15s;}
+.qm-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+#vq-area{display:flex;flex-direction:column;align-items:center;}
+#vq-card{width:100%;max-width:560px;background:#fff;border-radius:14px;padding:28px;box-shadow:var(--shadow);position:relative;}
+.vq-progress{width:100%;max-width:560px;margin-bottom:16px;}
+.vq-bar{height:5px;background:var(--gray200);border-radius:3px;overflow:hidden;}
+.vq-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .4s;}
+.vq-label{font-size:11px;color:var(--gray400);margin-top:5px;text-align:right;}
+.vq-cat{font-size:11px;color:var(--accent);font-weight:600;margin-bottom:10px;}
+.vq-sentence{font-size:16px;line-height:1.9;color:var(--gray800);font-family:'Courier New',monospace;margin-bottom:18px;}
+.vq-blank{display:inline-block;border-bottom:2.5px solid var(--accent);min-width:100px;margin:0 4px;}
+.vq-input{width:100%;padding:10px 14px;border:1.5px solid var(--gray200);border-radius:8px;font-size:15px;font-family:'Courier New',monospace;outline:none;transition:border .15s;}
+.vq-input:focus{border-color:var(--accent);}
+.vq-input.correct-input{border-color:var(--green);background:var(--green-bg);}
+.vq-input.wrong-input{border-color:var(--red);background:var(--red-bg);}
+.vq-hint{font-size:12px;color:var(--gray400);margin-top:6px;}
+.vq-feedback{margin-top:14px;padding:12px 16px;border-radius:8px;font-size:13px;font-weight:600;display:none;}
+.vq-feedback.ok{background:var(--green-bg);color:#1a5c3a;}
+.vq-feedback.ng{background:var(--red-bg);color:#8b1a1a;}
+.vq-zh{font-size:13px;color:var(--gray600);margin-top:4px;}
+.vq-btns{display:flex;gap:10px;margin-top:16px;}
+#vq-stats{display:flex;gap:24px;margin-top:20px;justify-content:center;}
+.vqs{text-align:center;}
+.vqs-n{font-size:26px;font-weight:700;}
+.vqs-n.g{color:var(--green);}
+.vqs-n.r{color:var(--red);}
+.vqs-l{font-size:11px;color:var(--gray400);}
+#vq-done{display:none;text-align:center;padding:30px;}
+#vq-done h3{font-size:20px;font-weight:700;color:var(--gray800);margin-bottom:10px;}
+
+/* ── MODULE 5: DIALOGUE ── */
+.scene-picker{display:flex;gap:10px;margin-bottom:22px;flex-wrap:wrap;}
+.scene-btn{padding:10px 16px;border-radius:var(--radius);border:1.5px solid var(--gray200);background:#fff;font-size:13px;cursor:pointer;font-weight:600;text-align:left;transition:all .15s;color:var(--gray600);min-width:160px;}
+.scene-btn:hover{border-color:var(--accent);}
+.scene-btn.active{background:var(--sidebar);color:#fff;border-color:var(--sidebar);}
+.scene-btn small{display:block;font-size:11px;opacity:.7;margin-top:2px;font-weight:400;}
+#dlg-container{background:#fff;border-radius:14px;box-shadow:var(--shadow);overflow:hidden;}
+#dlg-header{background:var(--sidebar);padding:16px 20px;color:#fff;}
+#dlg-header h3{font-size:15px;font-weight:700;}
+#dlg-header p{font-size:12px;color:rgba(255,255,255,.5);margin-top:3px;}
+#dlg-chat{padding:20px;min-height:200px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:12px;}
+.msg{display:flex;gap:10px;max-width:85%;}
+.msg.client{align-self:flex-start;}
+.msg.user-msg{align-self:flex-end;flex-direction:row-reverse;}
+.msg-avatar{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.client .msg-avatar{background:var(--accent-light);}
+.user-msg .msg-avatar{background:var(--gray100);}
+.msg-bubble{padding:10px 14px;border-radius:12px;font-size:13px;line-height:1.7;}
+.client .msg-bubble{background:var(--gray50);border:1px solid var(--gray200);}
+.user-msg .msg-bubble{background:var(--accent);color:#fff;}
+.msg-label{font-size:10px;color:var(--gray400);margin-top:3px;}
+.client .msg-label{text-align:left;}
+.user-msg .msg-label{text-align:right;}
+#dlg-options{padding:16px 20px;border-top:1px solid var(--gray100);display:flex;flex-direction:column;gap:8px;}
+#dlg-options-label{font-size:12px;color:var(--gray400);font-weight:600;margin-bottom:4px;}
+.opt-btn{width:100%;text-align:left;padding:10px 14px;border-radius:8px;border:1.5px solid var(--gray200);background:#fff;font-size:13px;cursor:pointer;font-family:'Courier New',monospace;color:var(--gray800);transition:all .15s;line-height:1.6;}
+.opt-btn:hover{border-color:var(--accent);background:var(--accent-light);}
+.opt-btn.best{border-color:var(--green);background:var(--green-bg);}
+.opt-btn.ok{border-color:var(--gold);background:var(--gold-bg);}
+.opt-btn.avoid{border-color:var(--red);background:var(--red-bg);}
+.opt-btn:disabled{cursor:default;opacity:.8;}
+#dlg-feedback{margin:0 20px 14px;padding:11px 15px;border-radius:8px;font-size:13px;display:none;}
+#dlg-feedback.best{background:var(--green-bg);color:#1a5c3a;}
+#dlg-feedback.ok{background:var(--gold-bg);color:#6b4c10;}
+#dlg-feedback.avoid{background:var(--red-bg);color:#8b1a1a;}
+#dlg-next{display:none;margin:0 20px 16px;}
+#dlg-score{padding:16px 20px;border-top:1px solid var(--gray100);display:flex;gap:20px;align-items:center;}
+.sc-item{text-align:center;}
+.sc-n{font-size:22px;font-weight:700;}
+.sc-n.g{color:var(--green);}
+.sc-n.y{color:var(--gold);}
+.sc-l{font-size:11px;color:var(--gray400);}
+#dlg-done{display:none;padding:30px;text-align:center;}
+#dlg-done h3{font-size:18px;font-weight:700;color:var(--gray800);margin-bottom:8px;}
+#dlg-done p{font-size:13px;color:var(--gray600);}
+
+/* ── MODULE 6: PROPOSAL ── */
+.prop-wrap{display:grid;grid-template-columns:200px 1fr;gap:18px;}
+.pmenu{display:flex;flex-direction:column;gap:5px;}
+.pm-item{padding:9px 13px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;color:var(--gray600);transition:all .15s;border:1.5px solid transparent;}
+.pm-item:hover{background:var(--gray100);}
+.pm-item.active{background:var(--sidebar);color:#fff;}
+.pm-item small{display:block;font-size:10px;opacity:.7;font-weight:400;margin-top:1px;}
+#pc{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);}
+.ps{display:none;}
+.ps.active{display:block;}
+.ps h3{font-size:16px;font-weight:700;color:var(--gray800);margin-bottom:3px;}
+.ps-sub{font-size:11px;color:var(--gray400);margin-bottom:18px;}
+.tb{background:var(--gray50);border-radius:8px;padding:16px;margin-bottom:12px;border-left:3px solid var(--accent);}
+.tb p{font-size:14px;line-height:1.9;font-family:'Courier New',monospace;color:var(--gray800);}
+.fi{background:#fff;border:1.5px dashed var(--accent);border-radius:4px;padding:1px 7px;display:inline-block;min-width:70px;cursor:text;color:var(--accent);font-weight:600;font-size:13px;}
+.fi:focus{outline:none;border-style:solid;}
+#pout{background:var(--sidebar);color:#e0e8f0;border-radius:8px;padding:18px;margin-top:14px;font-size:13px;line-height:1.9;font-family:'Courier New',monospace;white-space:pre-wrap;display:none;}
+.p-actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+
+/* ── MODULE 7: PRONUNCIATION ── */
+#speech-note{background:var(--accent-light);border-radius:8px;padding:12px 16px;margin-bottom:18px;font-size:12px;color:#2a5a80;border-left:3px solid var(--accent);}
+.pron-list{display:flex;flex-direction:column;gap:10px;}
+.pron-item{background:#fff;border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;}
+.pron-en{font-size:16px;font-weight:700;color:var(--gray800);font-family:'Courier New',monospace;min-width:160px;}
+.pron-ipa{font-size:12px;color:var(--gray400);font-family:monospace;}
+.pron-zh{font-size:12px;color:var(--gray600);margin-top:2px;}
+.pron-tip{font-size:11px;color:var(--accent);margin-top:3px;}
+.pron-actions{margin-left:auto;display:flex;gap:8px;align-items:center;}
+.listen-btn{padding:6px 13px;border-radius:16px;background:var(--sidebar);color:#fff;border:none;cursor:pointer;font-size:12px;font-weight:600;transition:background .15s;}
+.listen-btn:hover{background:var(--accent);}
+.rec-btn{padding:6px 13px;border-radius:16px;background:var(--gray100);color:var(--gray600);border:none;cursor:pointer;font-size:12px;font-weight:600;transition:all .15s;}
+.rec-btn.recording{background:var(--red);color:#fff;animation:pulse 1s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.7}}
+.sbadge{padding:3px 9px;border-radius:12px;font-size:11px;font-weight:700;}
+.sbadge.g{background:var(--green-bg);color:#1a5c3a;}
+.sbadge.y{background:var(--gold-bg);color:#8a6520;}
+.sbadge.r{background:var(--red-bg);color:#8b1a1a;}
+
+/* ── Toast ── */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--sidebar);color:#fff;padding:9px 20px;border-radius:8px;font-size:13px;z-index:9999;display:none;box-shadow:0 4px 20px rgba(0,0,0,.25);}
+
+@media(max-width:720px){
+  #sidebar{width:60px;}
+  .ni span:not(.ni-icon){display:none;}
+  .sb-logo p,.sb-footer{display:none;}
+  .sb-logo h1{font-size:0px;}
+  #main{margin-left:60px;}
+  .section{padding:18px 14px;}
+  .prop-wrap{grid-template-columns:1fr;}
+  .pron-item{flex-direction:column;align-items:flex-start;}
+  .pron-actions{margin-left:0;}
+}
+@media(min-width:721px) and (max-width:1024px){
+  #sidebar{width:200px;}
+  .ni{font-size:12px;padding:9px 14px;}
+}
+</style>
+</head>
+<body>
+
+<nav id="sidebar">
+  <div class="sb-logo">
+    <h1>🏛 Design English Pro</h1>
+    <p>室內設計專業英文工具</p>
+  </div>
+  <div id="nav">
+    <div class="ni active" onclick="show('vocab')"><span class="ni-icon">📚</span><span>詞彙庫 Vocabulary</span></div>
+    <div class="ni" onclick="show('phrases')"><span class="ni-icon">💬</span><span>情境句型 Phrases</span></div>
+    <div class="ni" onclick="show('reading')"><span class="ni-icon">📖</span><span>閱讀訓練 Reading</span></div>
+    <div class="ni" onclick="show('vquiz')"><span class="ni-icon">✏️</span><span>填空測驗 Quiz</span></div>
+    <div class="ni" onclick="show('dialogue')"><span class="ni-icon">🗣</span><span>模擬對話 Dialogue</span></div>
+    <div class="ni" onclick="show('proposal')"><span class="ni-icon">📝</span><span>提案寫作 Proposal</span></div>
+    <div class="ni" onclick="show('pronunciation')"><span class="ni-icon">🎙</span><span>發音練習 Pronunciation</span></div>
+  </div>
+  <div class="sb-footer"><p>進度自動儲存於瀏覽器<br>Progress saved locally</p></div>
+</nav>
+
+<main id="main">
+
+<!-- ══ VOCAB ══ -->
+<section id="vocab" class="section active">
+  <div class="ph"><h2>📚 專業詞彙庫 <span class="ph-sub">Vocabulary Bank</span></h2><p>100 個室內設計核心詞彙｜按分類篩選・🔊 聆聽發音・⭐ 收藏重要單字</p></div>
+  <div id="v-controls">
+    <input type="text" id="v-search" placeholder="搜尋英文或中文…" oninput="renderV()">
+    <div class="fbtns">
+      <button class="fb active" onclick="setF('all',this)">全部</button>
+      <button class="fb" onclick="setF('m',this)">建材</button>
+      <button class="fb" onclick="setF('s',this)">空間</button>
+      <button class="fb" onclick="setF('c',this)">施工</button>
+      <button class="fb" onclick="setF('sf',this)">軟裝</button>
+      <button class="fb" onclick="setF('co',this)">概念</button>
+      <button class="fb" onclick="setF('cm',this)">溝通</button>
+      <button class="fb" onclick="setF('fav',this)">⭐ 收藏</button>
+    </div>
+    <span id="v-count"></span>
+  </div>
+  <div id="v-grid"></div>
+</section>
+
+<!-- ══ PHRASES ══ -->
+<section id="phrases" class="section">
+  <div class="ph"><h2>💬 情境句型 <span class="ph-sub">Situation Phrases</span></h2><p>8 個工作情境・共 60+ 句型｜點右上角複製單句直接使用</p></div>
+  <div class="stabs" id="stabs"></div>
+  <div class="plist" id="plist"></div>
+</section>
+
+<!-- ══ READING ══ -->
+<section id="reading" class="section">
+  <div class="ph"><h2>📖 閱讀訓練 <span class="ph-sub">Reading Lab</span></h2><p>滑過藍色底線詞彙，即時顯示中文解釋｜每篇附理解測驗</p></div>
+  <div class="anav" id="anav"></div>
+  <div id="art-area">
+    <div id="art-title"></div>
+    <div id="art-meta"></div>
+    <div id="art-body"></div>
+    <div class="quiz-sec" id="qsec"></div>
+  </div>
+  <div id="wpop"></div>
+</section>
+
+<!-- ══ VOCAB QUIZ ══ -->
+<section id="vquiz" class="section">
+  <div class="ph"><h2>✏️ 填空測驗 <span class="ph-sub">Vocabulary Quiz</span></h2><p>看英文句子，填入缺少的專業單字｜答對加分，答錯顯示正確答案</p></div>
+  <div class="quiz-modes">
+    <button class="qm-btn active" onclick="setQMode('all',this)">全部詞彙</button>
+    <button class="qm-btn" onclick="setQMode('m',this)">建材</button>
+    <button class="qm-btn" onclick="setQMode('c',this)">施工</button>
+    <button class="qm-btn" onclick="setQMode('cm',this)">客戶溝通</button>
+    <button class="qm-btn" onclick="setQMode('fav',this)">⭐ 收藏單字</button>
+  </div>
+  <div id="vq-area">
+    <div class="vq-progress" id="vq-prog">
+      <div class="vq-bar"><div class="vq-fill" id="vq-fill" style="width:0%"></div></div>
+      <div class="vq-label" id="vq-lbl">0 / 0</div>
+    </div>
+    <div id="vq-card">
+      <div class="vq-cat" id="vq-cat"></div>
+      <div class="vq-zh" id="vq-zh"></div>
+      <div class="vq-sentence" id="vq-sent"></div>
+      <input class="vq-input" id="vq-inp" type="text" placeholder="輸入英文單字… type the word" onkeydown="if(event.key==='Enter')checkVQ()">
+      <div class="vq-hint" id="vq-hint"></div>
+      <div class="vq-feedback" id="vq-fb"></div>
+      <div class="vq-btns" id="vq-btns">
+        <button class="btn btn-primary" onclick="checkVQ()">確認 Check</button>
+        <button class="btn btn-ghost" onclick="skipVQ()">跳過 Skip →</button>
+      </div>
+    </div>
+    <div id="vq-stats">
+      <div class="vqs"><div class="vqs-n g" id="vq-c">0</div><div class="vqs-l">✅ 答對</div></div>
+      <div class="vqs"><div class="vqs-n r" id="vq-w">0</div><div class="vqs-l">❌ 答錯</div></div>
+    </div>
+    <div id="vq-done">
+      <h3>🎉 本回合完成！</h3>
+      <p id="vq-done-msg" style="color:var(--gray600);font-size:13px;margin:10px 0 20px;"></p>
+      <button class="btn btn-primary" onclick="startVQ()">再練一次 Play Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ DIALOGUE ══ -->
+<section id="dialogue" class="section">
+  <div class="ph"><h2>🗣 模擬對話練習 <span class="ph-sub">Client Dialogue Simulation</span></h2><p>選擇場景，與外籍業主進行模擬英文對話｜選擇最佳回應，即時獲得回饋</p></div>
+  <div class="scene-picker" id="scene-picker"></div>
+  <div id="dlg-container">
+    <div id="dlg-header"><h3 id="dlg-title"></h3><p id="dlg-desc"></p></div>
+    <div id="dlg-chat"></div>
+    <div id="dlg-options"><div id="dlg-options-label">選擇你的回應 Choose your response:</div></div>
+    <div id="dlg-feedback"></div>
+    <button id="dlg-next" class="btn btn-primary btn-sm" onclick="dlgNext()" style="margin:0 20px 14px;">繼續對話 Next →</button>
+    <div id="dlg-score">
+      <div class="sc-item"><div class="sc-n g" id="sc-best">0</div><div class="sc-l">🟢 最佳回應</div></div>
+      <div class="sc-item"><div class="sc-n y" id="sc-ok">0</div><div class="sc-l">🟡 尚可</div></div>
+      <div class="sc-item"><div class="sc-n r" id="sc-avoid">0</div><div class="sc-l">🔴 待改善</div></div>
+    </div>
+    <div id="dlg-done">
+      <h3 id="dlg-done-title">對話結束 Conversation Complete</h3>
+      <p id="dlg-done-msg"></p>
+      <button class="btn btn-primary" style="margin-top:16px;" onclick="restartDlg()">重新練習 Try Again</button>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PROPOSAL ══ -->
+<section id="proposal" class="section">
+  <div class="ph"><h2>📝 提案寫作 <span class="ph-sub">Proposal Writer</span></h2><p>填入設計細節，產出專業英文提案段落｜點擊 [ ] 填寫，再複製使用</p></div>
+  <div class="prop-wrap">
+    <div class="pmenu" id="pmenu"></div>
+    <div id="pc"></div>
+  </div>
+</section>
+
+<!-- ══ PRONUNCIATION ══ -->
+<section id="pronunciation" class="section">
+  <div class="ph"><h2>🎙 發音練習 <span class="ph-sub">Pronunciation Checker</span></h2><p>設計術語正確發音訓練｜🔊 聆聽・🎤 錄音對比（需 Chrome 麥克風）</p></div>
+  <div id="speech-note">⚠️ 錄音需麥克風權限（Chrome 限定）。無麥克風仍可用 🔊 聆聽練習。<br><small>Recording requires microphone in Chrome. Listening works in all browsers.</small></div>
+  <div class="pron-list" id="pron-list"></div>
+</section>
+
+</main>
+<div id="toast"></div>
+
+<script>
+// ══════════════════════════════════════
+//  DATA
+// ══════════════════════════════════════
+
+const VOCAB = [
+  {en:"hardwood flooring",zh:"實木地板",cat:"m",ex:"We recommend hardwood flooring for the master bedroom to add warmth."},
+  {en:"engineered wood",zh:"工程木地板",cat:"m",ex:"Engineered wood is more stable than solid hardwood in humid climates."},
+  {en:"marble",zh:"大理石",cat:"m",ex:"The Calacatta marble countertop became the focal point of the kitchen."},
+  {en:"granite",zh:"花崗岩",cat:"m",ex:"Granite is durable and resistant to scratches, ideal for countertops."},
+  {en:"terrazzo",zh:"磨石子",cat:"m",ex:"Terrazzo flooring is making a comeback in contemporary interior design."},
+  {en:"cement screed",zh:"水泥粉光",cat:"m",ex:"The cement screed finish gives the floor an industrial yet refined appearance."},
+  {en:"glass partition",zh:"玻璃隔間",cat:"m",ex:"A glass partition between the office and hallway allows light to flow through."},
+  {en:"tempered glass",zh:"強化玻璃",cat:"m",ex:"All shower enclosures must use tempered glass for safety compliance."},
+  {en:"laminate",zh:"美耐板",cat:"m",ex:"High-pressure laminate is a cost-effective choice for cabinet doors."},
+  {en:"veneer",zh:"木皮貼面",cat:"m",ex:"Walnut veneer panels on the accent wall add natural, luxurious texture."},
+  {en:"wallpaper",zh:"壁紙",cat:"m",ex:"We selected botanical-print wallpaper for the powder room."},
+  {en:"acoustic panel",zh:"吸音板",cat:"m",ex:"Fabric-wrapped acoustic panels reduce echo in the home theater room."},
+  {en:"gypsum board",zh:"石膏板",cat:"m",ex:"Gypsum board is the standard material for interior walls and ceilings."},
+  {en:"ceramic tile",zh:"陶瓷磁磚",cat:"m",ex:"Handmade ceramic tiles give the kitchen backsplash an artisanal feel."},
+  {en:"porcelain tile",zh:"拋光石英磚",cat:"m",ex:"Large-format porcelain tiles create a seamless, minimal look in the bathroom."},
+  {en:"exposed concrete",zh:"清水混凝土",cat:"m",ex:"Exposed concrete walls are central to the Brutalist design aesthetic."},
+  {en:"stainless steel",zh:"不鏽鋼",cat:"m",ex:"Brushed stainless steel hardware complements the contemporary kitchen."},
+  {en:"solid surface",zh:"人造石",cat:"m",ex:"Solid surface countertops are seamless and easy to repair if scratched."},
+  {en:"aluminum profile",zh:"鋁擠型",cat:"m",ex:"Aluminum profiles form the frame of the sliding glass door system."},
+  {en:"waterproof membrane",zh:"防水膜",cat:"m",ex:"A waterproof membrane was applied beneath all tile in the shower area."},
+  {en:"living room",zh:"客廳",cat:"s",ex:"The living room layout was designed around the client's art collection."},
+  {en:"master bedroom",zh:"主臥",cat:"s",ex:"The master bedroom features a private reading nook and custom wardrobes."},
+  {en:"en suite",zh:"主衛浴",cat:"s",ex:"The en suite bathroom includes a freestanding bathtub and double vanity."},
+  {en:"walk-in closet",zh:"更衣室",cat:"s",ex:"A well-organized walk-in closet was a top priority for the client."},
+  {en:"open-plan kitchen",zh:"開放式廚房",cat:"s",ex:"The open-plan kitchen connects seamlessly to the dining and living areas."},
+  {en:"home office",zh:"書房",cat:"s",ex:"We designed a dedicated home office with integrated cable management."},
+  {en:"foyer",zh:"玄關",cat:"s",ex:"A dramatic foyer with a console table and mirror makes a strong first impression."},
+  {en:"dining area",zh:"餐廳",cat:"s",ex:"The dining area seats eight and features a statement chandelier."},
+  {en:"powder room",zh:"客用衛浴",cat:"s",ex:"Even a small powder room can be a design showcase with bold wallpaper."},
+  {en:"mezzanine",zh:"夾層",cat:"s",ex:"A steel mezzanine level was added to increase usable floor area."},
+  {en:"balcony",zh:"陽台",cat:"s",ex:"The balcony was transformed into an outdoor lounge with weatherproof furniture."},
+  {en:"utility room",zh:"工作陽台/儲藏室",cat:"s",ex:"The utility room houses the washing machine, dryer, and built-in storage shelving."},
+  {en:"demolition",zh:"拆除工程",cat:"c",ex:"The demolition phase took three days to remove all non-structural walls."},
+  {en:"waterproofing",zh:"防水工程",cat:"c",ex:"Proper waterproofing in wet areas prevents long-term moisture damage."},
+  {en:"framing",zh:"輕鋼架",cat:"c",ex:"Steel framing was used for the new partition walls."},
+  {en:"plastering",zh:"粉刷/批土",cat:"c",ex:"The plastering was skimmed twice to achieve a smooth wall surface."},
+  {en:"tiling",zh:"鋪磚",cat:"c",ex:"The tiling contractor will start Monday and finish bathrooms in five days."},
+  {en:"flooring installation",zh:"地板施工",cat:"c",ex:"Flooring installation begins after all wet trades are completed."},
+  {en:"carpentry",zh:"木作工程",cat:"c",ex:"All custom cabinetry will be handled by our in-house carpentry team."},
+  {en:"electrical wiring",zh:"電氣配線",cat:"c",ex:"The electrical wiring was completely redone to meet safety standards."},
+  {en:"plumbing",zh:"水電管路",cat:"c",ex:"All plumbing rough-in must be inspected before walls are closed."},
+  {en:"HVAC",zh:"空調系統",cat:"c",ex:"The HVAC system was upgraded to a concealed cassette unit."},
+  {en:"false ceiling",zh:"天花板工程",cat:"c",ex:"A false ceiling was installed to conceal ductwork and wiring."},
+  {en:"partition wall",zh:"隔間牆",cat:"c",ex:"The new partition wall creates a separate study without losing light."},
+  {en:"load-bearing wall",zh:"承重牆",cat:"c",ex:"The structural engineer confirmed which walls are load-bearing."},
+  {en:"insulation",zh:"隔熱/隔音",cat:"c",ex:"Sound insulation was added between bedrooms for acoustic privacy."},
+  {en:"caulking",zh:"矽利康填縫",cat:"c",ex:"Silicone caulking is applied at all junctions between tiles and fixtures."},
+  {en:"grouting",zh:"填縫施工",cat:"c",ex:"Epoxy grouting was used in the kitchen for stain resistance."},
+  {en:"screed",zh:"地面整平層",cat:"c",ex:"A self-leveling screed was poured to correct the uneven subfloor."},
+  {en:"edge trim",zh:"收邊條",cat:"c",ex:"The edge trim must be precisely mitered at all corners for a clean finish."},
+  {en:"skirting board",zh:"踢腳板",cat:"c",ex:"Painted skirting boards give the room a finished, polished look."},
+  {en:"expansion joint",zh:"伸縮縫",cat:"c",ex:"Leave a 10mm expansion joint between flooring and the wall."},
+  {en:"upholstery",zh:"布藝/軟包",cat:"sf",ex:"The sofa upholstery was reupholstered in bouclé fabric."},
+  {en:"drapery",zh:"窗簾",cat:"sf",ex:"Floor-to-ceiling drapery elongates the room and adds grandeur."},
+  {en:"roman blind",zh:"羅馬簾",cat:"sf",ex:"Linen roman blinds provide privacy while maintaining a clean appearance."},
+  {en:"area rug",zh:"地毯",cat:"sf",ex:"A hand-knotted area rug anchors the seating group in the living room."},
+  {en:"pendant light",zh:"吊燈",cat:"sf",ex:"Three brass pendants hang above the kitchen island in a staggered arrangement."},
+  {en:"recessed lighting",zh:"崁燈",cat:"sf",ex:"Recessed lighting is evenly spaced to provide general illumination."},
+  {en:"track lighting",zh:"軌道燈",cat:"sf",ex:"Adjustable track lighting highlights the artwork on the gallery wall."},
+  {en:"sconce",zh:"壁燈",cat:"sf",ex:"Bedside sconces free up nightstand space and create a hotel-like feel."},
+  {en:"ambient lighting",zh:"氛圍燈光",cat:"sf",ex:"Layered ambient lighting creates a warm atmosphere in the evening."},
+  {en:"task lighting",zh:"工作照明",cat:"sf",ex:"Under-cabinet task lighting is essential for safe food preparation."},
+  {en:"indoor plant",zh:"室內植栽",cat:"sf",ex:"Indoor plants bring biophilic energy to the interior."},
+  {en:"floor lamp",zh:"立燈",cat:"sf",ex:"An arc floor lamp creates a reading corner without requiring a ceiling fixture."},
+  {en:"artwork",zh:"藝術品/掛畫",cat:"sf",ex:"The client's artwork collection was the starting point for the entire room's color palette."},
+  {en:"concept board",zh:"概念板",cat:"co",ex:"The concept board communicates the design direction to the client visually."},
+  {en:"mood board",zh:"情緒板",cat:"co",ex:"A mood board aligned the desired atmosphere before finalizing materials."},
+  {en:"floor plan",zh:"平面圖",cat:"co",ex:"The revised floor plan optimizes traffic flow and natural light."},
+  {en:"elevation drawing",zh:"立面圖",cat:"co",ex:"Elevation drawings show the client exactly how each wall will look."},
+  {en:"3D rendering",zh:"3D 透視圖",cat:"co",ex:"Photorealistic 3D renderings help clients visualize the finished space."},
+  {en:"material sample",zh:"材料樣本",cat:"co",ex:"All material samples were presented together to ensure palette cohesion."},
+  {en:"color palette",zh:"色彩計劃",cat:"co",ex:"The neutral color palette was chosen to complement existing furniture."},
+  {en:"spatial flow",zh:"空間動線",cat:"co",ex:"Good spatial flow ensures residents can move intuitively through the home."},
+  {en:"focal point",zh:"視覺焦點",cat:"co",ex:"The fireplace serves as the natural focal point of the living room."},
+  {en:"biophilic design",zh:"仿生/親自然設計",cat:"co",ex:"Biophilic design integrates natural elements to support human wellbeing."},
+  {en:"millwork",zh:"木工細作",cat:"co",ex:"Custom millwork — bookcases and window seats — defines the study character."},
+  {en:"layering",zh:"層次感",cat:"co",ex:"Design layering combines materials, lighting, and accessories at different depths."},
+  {en:"proportion",zh:"比例",cat:"co",ex:"The proportion of furniture to room size determines visual balance."},
+  {en:"texture",zh:"材質質感",cat:"co",ex:"Contrasting textures — rough stone against smooth plaster — add visual interest."},
+  {en:"scale",zh:"尺度感",cat:"co",ex:"Oversized artwork can overwhelm a small room; always consider scale."},
+  {en:"design brief",zh:"設計需求說明",cat:"cm",ex:"A detailed design brief ensures the designer understands the client's lifestyle."},
+  {en:"scope of work",zh:"工作範疇",cat:"cm",ex:"The scope of work is outlined in the contract to avoid misunderstandings."},
+  {en:"timeline",zh:"時程表",cat:"cm",ex:"The project timeline shows key milestones from design approval to handover."},
+  {en:"budget breakdown",zh:"預算明細",cat:"cm",ex:"We provided a detailed budget breakdown so the client can prioritize."},
+  {en:"change order",zh:"變更單",cat:"cm",ex:"Any modification after contract signing must be documented in a change order."},
+  {en:"site visit",zh:"現場勘查",cat:"cm",ex:"A site visit is scheduled for Thursday to assess existing conditions."},
+  {en:"approval",zh:"確認/核准",cat:"cm",ex:"We need your written approval before we proceed with ordering the materials."},
+  {en:"punch list",zh:"缺失清單",cat:"cm",ex:"The punch list has been sent to all contractors for immediate action."},
+  {en:"handover",zh:"交屋/交付",cat:"cm",ex:"Handover is scheduled for December 10th, subject to punch list completion."},
+  {en:"warranty",zh:"保固",cat:"cm",ex:"All workmanship carries a one-year warranty from the date of handover."},
+  {en:"quotation",zh:"報價單",cat:"cm",ex:"The revised quotation reflects the client's decision to upgrade appliances."},
+  {en:"deposit",zh:"訂金",cat:"cm",ex:"A 30% deposit is required to confirm the project and begin procurement."},
+  {en:"final payment",zh:"尾款",cat:"cm",ex:"The final payment is due upon completion and sign-off of the punch list."},
+  {en:"mock-up",zh:"實體樣品",cat:"cm",ex:"A full-scale mock-up of the custom door was built for client review."},
+  {en:"as-built drawing",zh:"竣工圖",cat:"cm",ex:"As-built drawings are provided at handover to record actual construction."},
+  {en:"retainer",zh:"服務訂金/預付款",cat:"cm",ex:"A design retainer is paid at the start to secure the designer's time."},
+  {en:"specification sheet",zh:"規格說明書",cat:"cm",ex:"The specification sheet lists every material with its exact code and source."},
+  {en:"invoice",zh:"請款單/發票",cat:"cm",ex:"Please process the invoice within 14 days of receipt."},
+  {en:"variation",zh:"工程變更",cat:"cm",ex:"Any variation to the original scope must be agreed in writing first."},
+  {en:"defect liability",zh:"缺失責任期",cat:"cm",ex:"The defect liability period begins on the date of practical completion."},
+];
+
+const PHRASES = {
+  "初次會面 First Meeting":[
+    {en:"Thank you for coming in. I'd love to hear more about your vision for this space.",zh:"感謝您今天來。我很想多了解您對這個空間的想法。",note:"開場暖場"},
+    {en:"Could you walk me through how you currently use this room?",zh:"您能帶我了解一下您目前如何使用這個空間嗎？",note:"了解生活習慣"},
+    {en:"What style or atmosphere are you hoping to achieve?",zh:"您希望達到什麼樣的風格或氛圍？",note:"探詢設計方向"},
+    {en:"Do you have any reference images or projects you admire?",zh:"您有沒有任何參考圖片或喜歡的設計案例？",note:"引導分享靈感"},
+    {en:"Is there an overall budget range you're working with?",zh:"您有預設的預算範圍嗎？",note:"婉轉詢問預算"},
+    {en:"I'll prepare a concept board based on what we've discussed today.",zh:"我會根據今天討論的內容準備概念板。",note:"說明下一步"},
+  ],
+  "討論平面圖 Layout Discussion":[
+    {en:"I'd like to walk you through the proposed floor plan.",zh:"我想帶您了解一下我們規劃的平面圖。",note:"平面圖簡報開場"},
+    {en:"We've relocated the kitchen island to improve the traffic flow between the kitchen and dining area.",zh:"我們將中島移位以改善廚房與餐廳之間的動線。",note:"說明改動原因"},
+    {en:"This wall here is non-structural, so we can remove it to open up the space.",zh:"這面牆是非承重牆，我們可以拆除它來打通空間。",note:"解釋可拆牆"},
+    {en:"We propose combining the study and guest room into a multi-purpose space.",zh:"我們建議將書房與客房合併成一個多功能空間。",note:"提出整合方案"},
+    {en:"The new layout adds approximately 8 square meters of usable floor area.",zh:"新的格局增加了約 8 平方公尺的有效使用面積。",note:"說明增加面積"},
+    {en:"How do you feel about the circulation from the entrance to the private areas?",zh:"您對從玄關到私人區域的動線有什麼感覺？",note:"詢問客戶意見"},
+    {en:"We've prioritized natural light by keeping the south-facing wall open.",zh:"我們保留了南向的牆面開口，以優先考量自然採光。",note:"說明採光決策"},
+    {en:"Would you prefer the walk-in closet to be accessed from the bedroom or the en suite?",zh:"您偏好更衣室從臥室還是衛浴進入？",note:"讓客戶做選擇"},
+  ],
+  "解釋建材 Material Explanation":[
+    {en:"Let me explain the difference between these two flooring options.",zh:"讓我解釋這兩種地板選項的差異。",note:"比較建材開場"},
+    {en:"Marble is a natural stone, so each slab has a unique veining pattern — no two pieces are identical.",zh:"大理石是天然石材，每塊板材的紋路都是獨一無二的。",note:"說明大理石特性"},
+    {en:"Compared to marble, porcelain tile is much more resistant to stains and requires less maintenance.",zh:"與大理石相比，石英磚的耐污性更強，維護也更簡單。",note:"比較石英磚優勢"},
+    {en:"Engineered hardwood has a real wood surface layer, but the core is more dimensionally stable than solid wood.",zh:"工程木地板的表層是真實木材，但芯材比實木更不易變形。",note:"解釋工程木"},
+    {en:"This laminate has a scratch-resistance rating of AC4, which is suitable for high-traffic residential use.",zh:"這款美耐板的耐磨等級為 AC4，適合住宅高使用頻率區域。",note:"說明耐磨等級"},
+    {en:"The cement screed finish gives a raw, industrial look but requires periodic sealing to prevent staining.",zh:"水泥粉光有粗獷的工業感，但需定期上保護層以防污。",note:"說明水泥粉光維護"},
+    {en:"I recommend this material because it balances aesthetics, durability, and your budget.",zh:"我推薦這個材料，因為它在美感、耐用性與預算之間取得了平衡。",note:"綜合推薦理由"},
+    {en:"Would you like me to order samples so you can feel the texture in person?",zh:"您是否希望我訂樣品，讓您親自感受材質？",note:"提出訂樣品"},
+  ],
+  "工地收邊 Site Finishing":[
+    {en:"I want to check the finishing details before we sign off on this phase.",zh:"在驗收這個階段之前，我想確認收邊細節。",note:"工地驗收開場"},
+    {en:"The edge trim at the tile-to-wood junction needs to be mitered cleanly at 45 degrees.",zh:"磁磚與木地板交界處的收邊條需要精準地以 45 度斜切。",note:"說明斜切收邊"},
+    {en:"Please make sure the skirting board is flush with the wall — there should be no visible gap.",zh:"請確保踢腳板與牆面齊平，不應有任何可見縫隙。",note:"踢腳板確認"},
+    {en:"The caulking along the shower threshold is not finished — this needs to be redone before it cures.",zh:"淋浴門檻的矽利康收邊未完成，必須在固化前重做。",note:"矽利康收邊問題"},
+    {en:"The expansion joint between the tile and the wall must be at least 8mm to allow for movement.",zh:"磁磚與牆面之間的伸縮縫至少要留 8mm，以允許材料膨脹。",note:"伸縮縫規格"},
+    {en:"Can you show me how you're planning to handle the transition between the bathroom tile and the hallway floor?",zh:"您能告訴我衛浴磁磚與走廊地板之間的收頭打算怎麼處理嗎？",note:"詢問收頭方式"},
+    {en:"The paint edge at the ceiling line needs to be straighter — please use masking tape next time.",zh:"天花板邊緣的油漆線需要更筆直，下次請用遮蔽膠帶。",note:"油漆收邊指正"},
+    {en:"This is on the punch list — please resolve it before the final inspection.",zh:"這個項目在缺失清單上，請在最終驗收前處理好。",note:"加入缺失清單"},
+  ],
+  "報價說明 Quotation":[
+    {en:"I'd like to walk you through the budget breakdown for this project.",zh:"我想帶您了解一下這個專案的預算明細。",note:"報價開場"},
+    {en:"A 30% deposit is required to commence the project.",zh:"需支付 30% 訂金才能開始動工。",note:"付款條件"},
+    {en:"Please note that any changes after approval may incur additional costs.",zh:"請注意，核准後的任何變更可能產生額外費用。",note:"變更費用提醒"},
+    {en:"We can adjust the specification to better fit your budget if needed.",zh:"如有需要，我們可以調整規格以符合您的預算。",note:"提供彈性方案"},
+    {en:"This quotation is valid for 30 days from the date of issue.",zh:"此報價單自開立日起 30 天內有效。",note:"效期提醒"},
+  ],
+  "設計簡報 Presentation":[
+    {en:"Today I'll be presenting the design concept and material palette for your approval.",zh:"今天我將呈現設計概念與材料計劃，供您核准。",note:"簡報開場"},
+    {en:"The concept is inspired by the idea of bringing the outdoors inside.",zh:"這個概念的靈感來自於將戶外引入室內。",note:"說明設計概念"},
+    {en:"The color palette is anchored by warm neutrals with earthy accent tones.",zh:"色彩計劃以溫暖中性色為基調，搭配大地色點綴。",note:"說明色彩"},
+    {en:"Do you have any feedback before we proceed to the next phase?",zh:"在進入下一階段之前，您有任何意見嗎？",note:"確認回饋"},
+    {en:"We're happy to make revisions based on your feedback.",zh:"我們很樂意根據您的意見進行修改。",note:"表達修改意願"},
+  ],
+  "工地溝通 Site Update":[
+    {en:"The demolition is on schedule and should be complete by Thursday.",zh:"拆除工程進度正常，預計週四完成。",note:"進度更新"},
+    {en:"We've encountered an unexpected issue with the existing plumbing.",zh:"我們在現有管路中發現了一個預料外的問題。",note:"說明突發狀況"},
+    {en:"This will require a change order as it falls outside the original scope.",zh:"這超出原始範疇，需要一份變更單。",note:"提出變更"},
+    {en:"The punch list has been sent to the contractors for immediate action.",zh:"缺失清單已發送給各承包商，請立即處理。",note:"缺失通知"},
+    {en:"We're on track for the scheduled handover date.",zh:"我們正按時程準備交屋。",note:"進度確認"},
+  ],
+  "材料確認 Material Selection":[
+    {en:"I've prepared material samples for your review today.",zh:"我今天準備了材料樣本供您過目。",note:"提案材料"},
+    {en:"These two options are within the same price range. Which do you prefer?",zh:"這兩個選項在相同的價格範圍內，您比較喜歡哪一個？",note:"協助決策"},
+    {en:"The lead time for this tile is approximately six weeks.",zh:"這款磁磚的交貨期約為六週。",note:"說明交期"},
+    {en:"Could you please confirm your material selections by end of this week?",zh:"請問您能在本週結束前確認材料選擇嗎？",note:"催促確認"},
+    {en:"I'll order the samples so you can feel the actual material before deciding.",zh:"我先訂樣品，讓您在決定前感受實際材質。",note:"訂樣品"},
+  ],
+};
+
+const ARTICLES = [
+  {
+    title:"The Wabi-Sabi Apartment in Tokyo",
+    meta:{source:"Design Quarterly",level:"初中級",words:"~200 words"},
+    body:`This Tokyo apartment is a masterclass in the Japanese philosophy of <w en="wabi-sabi" zh="侘寂：接受不完美與短暫性的美學">wabi-sabi</w> — finding beauty in imperfection. The designer chose to celebrate the apartment's original <w en="exposed concrete" zh="清水混凝土">exposed concrete</w> walls rather than cover them.
+
+The <w en="spatial flow" zh="空間動線">spatial flow</w> is deceptively simple. A single <w en="partition" zh="隔間">partition</w> of aged oak defines the sleeping area without enclosing it, allowing light to <w en="permeate" zh="滲透、流通">permeate</w> the entire <w en="floor plan" zh="平面格局">floor plan</w>. The <w en="palette" zh="色彩/材料計劃">palette</w> is restrained: raw concrete, warm linen, and aged brass.
+
+Key furniture pieces were chosen for their <w en="proportion" zh="比例">proportion</w> and <w en="craftsmanship" zh="工藝">craftsmanship</w>. A custom <w en="daybed" zh="沙發床/貴妃椅">daybed</w> upholstered in undyed wool sits beneath the window. There are no unnecessary <w en="ornaments" zh="裝飾品">ornaments</w> — only objects that serve both a functional and an <w en="aesthetic" zh="美學的">aesthetic</w> purpose.`,
+    quiz:[
+      {q:"What design philosophy does this apartment follow?",opts:["Maximalism","Wabi-sabi","Bauhaus","Art Deco"],ans:1},
+      {q:"What was the original wall material that was kept?",opts:["Brick","Marble","Exposed concrete","Timber"],ans:2},
+      {q:"What is the daybed upholstered in?",opts:["Velvet","Leather","Linen","Undyed wool"],ans:3},
+    ]
+  },
+  {
+    title:"Designing the Perfect Open-Plan Kitchen",
+    meta:{source:"Architectural Living",level:"初中級",words:"~200 words"},
+    body:`The open-plan kitchen has become one of the most requested <w en="layouts" zh="格局/平面配置">layouts</w> in residential design. The key lies in the <w en="zoning" zh="區域劃分">zoning</w> strategy. Rather than walls, designers use changes in <w en="flooring material" zh="地板材料">flooring material</w>, ceiling height, and lighting to define separate <w en="functional zones" zh="功能區域">functional zones</w>. An <w en="island" zh="中島（廚房）">island</w> acts as a natural <w en="threshold" zh="過渡分界點">threshold</w> between kitchen and dining.
+
+<w en="Ventilation" zh="通風/抽風">Ventilation</w> is often underestimated. A powerful <w en="range hood" zh="抽油煙機">range hood</w> — ideally with <w en="ducting" zh="管道排氣">ducting</w> to the exterior — prevents cooking odors from <w en="permeating" zh="滲透到">permeating</w> the living areas.
+
+Lighting requires a <w en="layered approach" zh="層次式照明設計">layered approach</w>: <w en="task lighting" zh="工作照明">task lighting</w> above countertops, <w en="ambient lighting" zh="環境氛圍燈光">ambient lighting</w> for dining, and <w en="accent lighting" zh="重點照明">accent lighting</w> to highlight architectural features.`,
+    quiz:[
+      {q:"What replaces walls to define zones in an open-plan kitchen?",opts:["Curtains","Flooring, ceiling height, and lighting","Bookshelves","Paint color"],ans:1},
+      {q:"What does an island act as between kitchen and dining?",opts:["A storage unit","A threshold","A focal point","A partition wall"],ans:1},
+      {q:"Why is ventilation especially critical in an open-plan kitchen?",opts:["For energy savings","To prevent odors spreading to living areas","To improve light","For structure"],ans:1},
+    ]
+  },
+  {
+    title:"The Rise of Biophilic Design",
+    meta:{source:"Interior Design Review",level:"中級",words:"~200 words"},
+    body:`<w en="Biophilic design" zh="仿生設計/親自然設計">Biophilic design</w> has become a foundational principle for <w en="forward-thinking" zh="具前瞻性的">forward-thinking</w> designers worldwide. Rooted in humans' <w en="innate" zh="天生的">innate</w> connection to nature, it <w en="incorporates" zh="融入、整合">incorporates</w> natural elements into the <w en="built environment" zh="人造建成環境">built environment</w> to support <w en="wellbeing" zh="身心健康">wellbeing</w>.
+
+Applications range from <w en="green walls" zh="植栽牆/垂直花園">green walls</w> and indoor water features to natural materials such as stone, timber, and <w en="rattan" zh="藤編">rattan</w>. Maximizing <w en="daylighting" zh="自然採光">daylighting</w> through <w en="skylights" zh="天窗">skylights</w> and large <w en="glazed openings" zh="大型玻璃開口">glazed openings</w> is central to the approach.
+
+Research shows offices with biophilic elements report reduced <w en="absenteeism" zh="缺勤率">absenteeism</w> and higher <w en="productivity" zh="生產力">productivity</w>. For designers, integrating biophilic principles means rethinking <w en="materiality" zh="材料性選擇">materiality</w>, prioritizing views, ventilation, and the <w en="sensory experience" zh="感官體驗">sensory experience</w> of space.`,
+    quiz:[
+      {q:"What is the core idea of biophilic design?",opts:["Using only sustainable materials","Connecting built environments with nature","Minimizing furniture","Maximizing storage"],ans:1},
+      {q:"Which is a practical biophilic application?",opts:["Exposed concrete only","False ceilings","Green walls and natural materials","Fluorescent lighting"],ans:2},
+      {q:"What work benefit is linked to biophilic offices?",opts:["Lower cost","Higher productivity and less absenteeism","Faster builds","Less maintenance"],ans:1},
+    ]
+  },
+];
+
+const DIALOGUES = [
+  {
+    title:"與外籍業主初次開會",
+    desc:"First briefing meeting with a foreign client | 初次設計簡報會議",
+    turns:[
+      {
+        role:"client",
+        text:"Hi, thanks for meeting with me. I just moved to Taipei and I'm looking to renovate my apartment. I'm not sure where to start.",
+        zh:"嗨，謝謝你跟我開會。我剛搬到台北，想要翻新我的公寓，但不知道從哪裡開始。"
+      },
+      {
+        role:"user",
+        prompt:"如何回應讓客戶感到被重視，並開始了解需求？",
+        options:[
+          {text:"Welcome! Before we dive in, could you tell me a little about how you plan to use the space day-to-day?",quality:"best",feedback:"✅ 最佳！先問生活習慣是設計師最專業的開場，讓客戶感到被重視，同時收集關鍵資訊。"},
+          {text:"Okay, so what's your budget?",quality:"avoid",feedback:"🔴 直接問預算作為第一句話，在西方文化中顯得唐突，建議先建立信任感再談錢。"},
+          {text:"No problem. I have many design styles to show you.",quality:"ok",feedback:"🟡 尚可，但過於被動。更好的方式是主動了解客戶需求，而非直接展示作品集。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"Sure! I work from home three days a week, so I really need a proper home office. And I love to cook — the kitchen is very important to me.",
+        zh:"當然！我每週有三天在家工作，所以我需要一個像樣的書房。我也很喜歡做菜，廚房對我很重要。"
+      },
+      {
+        role:"user",
+        prompt:"客戶提到了家辦與廚房兩個核心需求，如何確認優先順序？",
+        options:[
+          {text:"That's really helpful. So it sounds like the home office and kitchen are your top priorities — shall we start by looking at how we can optimize the layout for both?",quality:"best",feedback:"✅ 完美！精準歸納客戶需求，並提議聚焦平面規劃，展現專業主導能力。"},
+          {text:"I can design a beautiful kitchen for you. What style do you like?",quality:"ok",feedback:"🟡 只回應廚房，忽略了書房需求。注意要完整回應客戶所說的每一個重點。"},
+          {text:"Okay I understand.",quality:"avoid",feedback:"🔴 回應太短，沒有展現專業、沒有推進對話，客戶會覺得你沒有認真聽。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"Yes, exactly. I'd also love more natural light — the apartment feels quite dark right now.",
+        zh:"對，就是這樣。我也希望有更多自然光，公寓現在感覺很暗。"
+      },
+      {
+        role:"user",
+        prompt:"客戶反映採光不足，如何回應並展現專業解決方案思維？",
+        options:[
+          {text:"That's a common challenge. When I visit the site, I'll assess which walls can be opened up and whether adding a skylight or larger glazing is feasible.",quality:"best",feedback:"✅ 優秀！具體提出勘查計劃，並提及可能的改善手法（天窗、增大開窗），展現你有系統性思考。"},
+          {text:"We can paint the walls white to make it brighter.",quality:"ok",feedback:"🟡 這是真的，但只說塗白牆顯得建議不夠深入。客戶花大錢裝修，期待更全面的解方。"},
+          {text:"I don't know if we can change the windows, it depends on the building.",quality:"avoid",feedback:"🔴 太消極。即使有限制，也應先表達「我來評估」的積極態度，再說明可能的限制。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"Great. What's the next step from your end?",
+        zh:"很好。你們接下來的步驟是什麼？"
+      },
+      {
+        role:"user",
+        prompt:"如何清楚說明接下來的流程，讓客戶有信心？",
+        options:[
+          {text:"I'll schedule a site visit to take measurements and assess the existing conditions. After that, I'll prepare a concept board and a preliminary floor plan for our next meeting.",quality:"best",feedback:"✅ 非常專業！清楚說出兩個具體的後續步驟（現場勘查 + 概念板），讓客戶對流程一目了然。"},
+          {text:"I'll call you next week.",quality:"avoid",feedback:"🔴 模糊且不具體。客戶期待知道接下來「會發生什麼事」，這樣回答無法建立信任感。"},
+          {text:"I will make some designs and send to you.",quality:"ok",feedback:"🟡 有提到設計，但跳過了重要的現場勘查步驟，流程說明也不夠完整。"},
+        ]
+      },
+    ]
+  },
+  {
+    title:"平面圖討論",
+    desc:"Discussing the floor plan layout with the client | 與業主討論平面配置",
+    turns:[
+      {
+        role:"client",
+        text:"I've looked at the floor plan you sent over. Overall I like it, but I'm a bit confused about this area here — what is this space used for?",
+        zh:"我看過你傳來的平面圖了。整體我滿喜歡，但我對這個區域有點疑問——這個空間是做什麼用的？"
+      },
+      {
+        role:"user",
+        prompt:"客戶對某個空間用途不清楚，如何解釋？",
+        options:[
+          {text:"That's the transition zone between the foyer and the living room — we've designed it as a built-in display area that also acts as a visual buffer when you first enter.",quality:"best",feedback:"✅ 清楚說明空間名稱（過渡區）和功能（展示＋視線緩衝），專業又讓客戶容易理解。"},
+          {text:"It's just a small extra space, you can put things there.",quality:"avoid",feedback:"🔴 說明太模糊，「put things there」讓客戶覺得這是被遺忘的角落，不是精心設計的空間。"},
+          {text:"I designed it for storage.",quality:"ok",feedback:"🟡 說出了功能，但沒有解釋設計邏輯或名稱，專業性略顯不足。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"I see. Actually, I was wondering if we could move the master bedroom to the south side to get more morning sun.",
+        zh:"我明白了。其實我在想，我們能不能把主臥移到南側，這樣可以有更多早晨的陽光？"
+      },
+      {
+        role:"user",
+        prompt:"客戶想改變主臥位置，但這可能影響整體格局，如何專業回應？",
+        options:[
+          {text:"That's a great instinct — morning sun in the bedroom is ideal. Let me assess the implications: moving the master bedroom south would shift the en suite and walk-in closet too. I'll redraw the plan to show you both options.",quality:"best",feedback:"✅ 先肯定客戶的想法，再專業指出連帶影響（衛浴與更衣室也會動），並提出實際行動（重繪兩個版本）。"},
+          {text:"Okay, I will change it.",quality:"ok",feedback:"🟡 配合意願很好，但沒有提醒客戶這個改動的連帶影響，可能讓客戶之後感到驚訝。"},
+          {text:"I don't think that's a good idea, the current plan is better.",quality:"avoid",feedback:"🔴 直接否定客戶想法，沒有解釋原因，容易造成不必要的衝突。應先理解客戶需求，再說明取捨。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"Yes, please show me both. Also, can the walk-in closet be larger?",
+        zh:"好，請讓我看兩個版本。另外，更衣室可以再大一點嗎？"},
+      {
+        role:"user",
+        prompt:"客戶想要更大的更衣室，但空間有限，如何處理？",
+        options:[
+          {text:"We can definitely explore that. If we borrow space from the corridor, we could add about 1.5 square meters to the closet. However, the corridor would become narrower — around 90cm — which is still comfortable but worth considering.",quality:"best",feedback:"✅ 提出具體方案（借走廊空間），給出數字（1.5m²增加/90cm走廊），並誠實說明取捨，客戶可以做出知情決定。"},
+          {text:"I'll make it bigger.",quality:"ok",feedback:"🟡 太輕率。沒有說明從哪裡「借」空間，也沒有說明對其他空間的影響。"},
+          {text:"The space is too small, we cannot make it larger.",quality:"avoid",feedback:"🔴 直接說「不行」而不提任何替代方案，給人一種設計師沒有主動解決問題的感受。"},
+        ]
+      },
+    ]
+  },
+  {
+    title:"建材解說與選擇",
+    desc:"Explaining material options to a foreign client | 向外籍業主說明建材",
+    turns:[
+      {
+        role:"client",
+        text:"I've been looking at some design magazines, and I really like the look of marble floors. Is that a good choice for the living room?",
+        zh:"我最近看了一些設計雜誌，很喜歡大理石地板的效果。用在客廳是個好選擇嗎？"},
+      {
+        role:"user",
+        prompt:"客戶問大理石地板是否適合，如何給出專業且誠實的建議？",
+        options:[
+          {text:"Marble is absolutely beautiful and it will elevate the space. However, it's a porous natural stone, so it requires periodic sealing and can stain if spills aren't wiped up quickly. If you have children or pets, you might also want to consider a more durable alternative like large-format porcelain.",quality:"best",feedback:"✅ 完整的專業建議：肯定大理石的美感 → 說明維護需求 → 針對客戶情況提出替代方案，非常負責任的回答。"},
+          {text:"Yes, marble is very beautiful! You should definitely use it.",quality:"avoid",feedback:"🔴 過於熱情但不負責任。沒有告知客戶大理石的維護需求與限制，日後可能引起糾紛。"},
+          {text:"Marble is expensive and hard to maintain.",quality:"ok",feedback:"🟡 說出了事實，但語氣過於負面，沒有提出任何替代方案，讓客戶陷入困境。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"What would you recommend as an alternative that looks similar but is easier to care for?",
+        zh:"您有什麼替代方案，看起來類似但比較容易保養的嗎？"
+      },
+      {
+        role:"user",
+        prompt:"推薦大理石的替代材料",
+        options:[
+          {text:"I'd recommend a large-format marble-look porcelain tile. The technology has improved significantly — it's nearly indistinguishable from real marble in photos, but it's non-porous, scratch-resistant, and much easier to maintain. I can bring samples for you to compare.",quality:"best",feedback:"✅ 推薦具體品項（大理石紋石英磚），解釋技術進步帶來的視覺效果，列出三大優點，並提議帶樣品，非常完整。"},
+          {text:"You can use ceramic tile. It is cheaper.",quality:"ok",feedback:"🟡 有提出方案，但說「比較便宜」作為主要理由，讓客戶感覺品質降級，並非正面的推薦角度。"},
+          {text:"I think you should still choose marble.",quality:"avoid",feedback:"🔴 忽視客戶的明確需求（容易保養），堅持原本的選項。客戶明確問了替代方案，你應該要回應。"},
+        ]
+      },
+      {
+        role:"client",
+        text:"That sounds great! How about the bathroom? Can I use the same material there?",
+        zh:"聽起來很好！浴室呢？我可以在那裡用同樣的材料嗎？"
+      },
+      {
+        role:"user",
+        prompt:"回應浴室使用石英磚是否可行，並補充重要的技術細節",
+        options:[
+          {text:"Yes, porcelain is excellent for bathrooms. Just make sure to specify a slip-resistance rating of R10 or above for the floor tiles — this is a safety requirement for wet areas. The wall tiles can have a polished finish if you'd like the reflective, high-end look.",quality:"best",feedback:"✅ 確認可行性，並補充關鍵安全細節（防滑等級 R10），再提出設計建議（亮面牆磚），展現全方位的專業知識。"},
+          {text:"Yes, you can use it everywhere.",quality:"ok",feedback:"🟡 雖然正確，但遺漏了浴室地板最重要的安全考量（防滑等級），作為設計師應主動提醒。"},
+          {text:"Bathroom needs special tile.",quality:"avoid",feedback:"🔴 過於模糊，沒有說明「什麼樣的特殊磁磚」或原因，客戶無法從這個回答中獲得任何實質幫助。"},
+        ]
+      },
+    ]
+  },
+];
+
+const PROPOSALS = [
+  {title:"設計理念 Design Concept",sub:"Project Overview & Philosophy",
+   tpl:`This interior design proposal presents our vision for the renovation of [<span class="fi" contenteditable="true">Client Name</span>]'s [<span class="fi" contenteditable="true">apartment / house</span>] located in [<span class="fi" contenteditable="true">Location</span>].
+
+The design concept is inspired by [<span class="fi" contenteditable="true">e.g. the simplicity of Japanese aesthetics</span>]. Our approach centers on creating a space that is [<span class="fi" contenteditable="true">warm and functional / elegant and timeless</span>], tailored to the unique lifestyle of the client.
+
+The overall atmosphere we aim to achieve is [<span class="fi" contenteditable="true">calm sophistication / natural warmth</span>], supported by a curated palette of materials, textures, and lighting.`},
+  {title:"材料計劃 Material Palette",sub:"Material Selections & Rationale",
+   tpl:`The material palette reinforces the design concept while meeting practical performance requirements.
+
+Flooring: We propose [<span class="fi" contenteditable="true">white oak engineered wood / large-format porcelain tile</span>] throughout the main living areas, valued for its [<span class="fi" contenteditable="true">warmth / durability</span>].
+
+Wall Finishes: The walls will feature [<span class="fi" contenteditable="true">smooth plaster in a warm greige / textured lime wash</span>], creating a [<span class="fi" contenteditable="true">refined / organic</span>] backdrop.
+
+Signature Material: [<span class="fi" contenteditable="true">Calacatta marble / fluted timber panels</span>] will define the character of [<span class="fi" contenteditable="true">the kitchen / the master bathroom</span>].`},
+  {title:"空間規劃 Spatial Planning",sub:"Layout Strategy & Functional Zones",
+   tpl:`The revised floor plan proposes [<span class="fi" contenteditable="true">opening the kitchen to the dining area / relocating the study</span>] to improve spatial flow.
+
+Key planning decisions:
+• The [<span class="fi" contenteditable="true">living room</span>] has been reorganized to [<span class="fi" contenteditable="true">maximize natural light / create a clear conversation area</span>].
+• A new [<span class="fi" contenteditable="true">walk-in closet / home office</span>] has been created from [<span class="fi" contenteditable="true">the existing storage room</span>].
+• Traffic flow has been improved by [<span class="fi" contenteditable="true">repositioning the partition wall</span>].`},
+  {title:"照明計劃 Lighting Design",sub:"Lighting Strategy & Fixture Selections",
+   tpl:`The lighting adopts a layered approach, combining ambient, task, and accent lighting.
+
+General Lighting: [<span class="fi" contenteditable="true">Recessed LED downlights / Indirect cove lighting</span>] will provide base illumination throughout [<span class="fi" contenteditable="true">the living area</span>].
+
+Feature Lighting: A [<span class="fi" contenteditable="true">custom pendant / sculptural chandelier</span>] above the [<span class="fi" contenteditable="true">dining table / kitchen island</span>] will serve as a focal point.
+
+Accent Lighting: [<span class="fi" contenteditable="true">Adjustable track lighting / LED strip lighting</span>] will highlight [<span class="fi" contenteditable="true">the artwork / the architectural niches</span>].`},
+  {title:"預算與時程 Budget & Timeline",sub:"Cost Breakdown & Project Schedule",
+   tpl:`Total Estimated Budget: [<span class="fi" contenteditable="true">NTD X,XXX,XXX</span>]
+
+Budget allocation:
+• Construction & Labor: approximately [<span class="fi" contenteditable="true">40</span>]%
+• Materials & Finishes: approximately [<span class="fi" contenteditable="true">35</span>]%
+• Furniture & Soft Furnishings: approximately [<span class="fi" contenteditable="true">20</span>]%
+• Design Fees: approximately [<span class="fi" contenteditable="true">5</span>]%
+
+Timeline:
+• Design & Approval Phase: [<span class="fi" contenteditable="true">4</span>] weeks
+• Construction Phase: [<span class="fi" contenteditable="true">10</span>] weeks
+• Estimated Completion: [<span class="fi" contenteditable="true">Month, Year</span>]
+
+A deposit of [<span class="fi" contenteditable="true">30</span>]% is required upon contract signing.`},
+];
+
+const PRONUN = [
+  {en:"façade",ipa:"/fəˈsɑːd/",zh:"建築立面",tip:"常見誤唸 fah-KADE。正確：fuh-SAHD，重音在第二音節。"},
+  {en:"Bauhaus",ipa:"/ˈbaʊhaʊs/",zh:"包浩斯",tip:"德文：BOW-hows，BOW 押韻 cow"},
+  {en:"terrazzo",ipa:"/təˈrætsəʊ/",zh:"磨石子",tip:"義大利文：tuh-RAT-so，注意中間是 ts 音"},
+  {en:"en suite",ipa:"/ɒn ˈswiːt/",zh:"主臥附設衛浴",tip:"法文：on SWEET，不念 en suit"},
+  {en:"foyer",ipa:"/ˈfɔɪeɪ/",zh:"門廳/玄關",tip:"美式：FOY-er，英式：FOY-ay"},
+  {en:"wabi-sabi",ipa:"/ˌwɑːbi ˈsɑːbi/",zh:"侘寂",tip:"WAH-bee SAH-bee，兩個都是長音"},
+  {en:"porcelain",ipa:"/ˈpɔːrsəlɪn/",zh:"瓷/石英磚",tip:"PORE-suh-lin，三音節"},
+  {en:"sconce",ipa:"/skɒns/",zh:"壁燈",tip:"SKONTS，押韻 fonts"},
+  {en:"biophilic",ipa:"/ˌbaɪəʊˈfɪlɪk/",zh:"親自然的",tip:"by-oh-FIL-ik，重音在第三音節"},
+  {en:"upholstery",ipa:"/ʌpˈhəʊlstəri/",zh:"布藝/軟包",tip:"up-HOLE-stuh-ree，重音第二音節"},
+  {en:"travertine",ipa:"/ˈtrævətiːn/",zh:"洞石/石灰華",tip:"TRA-vuh-teen，三音節"},
+  {en:"parquet",ipa:"/ˈpɑːrkeɪ/",zh:"拼花木地板",tip:"PAR-kay，法文發音，不念末尾 t"},
+  {en:"millwork",ipa:"/ˈmɪlwɜːrk/",zh:"木工細作",tip:"MILL-work，強調第一音節"},
+  {en:"bespoke",ipa:"/bɪˈspəʊk/",zh:"客製化",tip:"bih-SPOKE，強調第二音節"},
+  {en:"caulking",ipa:"/ˈkɔːlkɪŋ/",zh:"矽利康填縫",tip:"CAW-king，注意 l 不發音"},
+];
+
+// ══════════════════════════════════════
+//  STATE
+// ══════════════════════════════════════
+let vFilter = 'all';
+let favs = JSON.parse(localStorage.getItem('dep_fav')||'[]');
+let vqMode = 'all', vqCards = [], vqIdx = 0, vqCorrect = 0, vqWrong = 0, vqChecked = false;
+let dlgScene = 0, dlgTurn = 0, dlgBest = 0, dlgOk = 0, dlgAvoid = 0;
+let quizAnswered = {};
+
+// ══════════════════════════════════════
+//  NAV
+// ══════════════════════════════════════
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const ids=['vocab','phrases','reading','vquiz','dialogue','proposal','pronunciation'];
+  document.querySelectorAll('.ni')[ids.indexOf(id)]?.classList.add('active');
+  if(id==='vquiz') startVQ();
+  if(id==='dialogue') initDlg();
+}
+
+// ══════════════════════════════════════
+//  VOCAB
+// ══════════════════════════════════════
+function catLabel(c){return{m:'建材',s:'空間',c:'施工',sf:'軟裝',co:'概念',cm:'溝通'}[c]||c;}
+function catTag(c){return{m:'tag-m',s:'tag-s',c:'tag-c',sf:'tag-sf',co:'tag-co',cm:'tag-cm'}[c]||'tag-cm';}
+
+function renderV(){
+  const q = document.getElementById('v-search').value.toLowerCase();
+  let list = VOCAB.filter(v=>{
+    if(vFilter==='fav') return favs.includes(v.en);
+    if(vFilter!=='all' && v.cat!==vFilter) return false;
+    if(q) return v.en.toLowerCase().includes(q)||v.zh.includes(q);
+    return true;
+  });
+  document.getElementById('v-count').textContent=`${list.length} 個詞彙`;
+  document.getElementById('v-grid').innerHTML = list.map(v=>`
+    <div class="vc${favs.includes(v.en)?' faved':''}">
+      <span class="tag ${catTag(v.cat)}">${catLabel(v.cat)}</span>
+      <div class="vc-en" style="margin-top:8px;">${v.en}
+        <button class="btn-icon" onclick="speak('${esc(v.en)}')" style="margin-left:4px;">🔊</button>
+      </div>
+      <div class="vc-zh">${v.zh}</div>
+      <div class="vc-ex">${v.ex}</div>
+      <div class="vc-ft">
+        <button class="btn btn-ghost btn-sm" onclick="speak('${esc(v.ex)}')">🔊 例句</button>
+        <button class="fav-btn" onclick="toggleFav('${esc(v.en)}',this)">${favs.includes(v.en)?'⭐':'☆'}</button>
+      </div>
+    </div>`).join('');
+}
+
+function setF(cat,btn){
+  vFilter=cat;
+  document.querySelectorAll('.fb').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderV();
+}
+
+function toggleFav(en,btn){
+  const i=favs.indexOf(en);
+  if(i>-1){favs.splice(i,1);btn.textContent='☆';btn.closest('.vc').classList.remove('faved');}
+  else{favs.push(en);btn.textContent='⭐';btn.closest('.vc').classList.add('faved');}
+  localStorage.setItem('dep_fav',JSON.stringify(favs));
+}
+
+// ══════════════════════════════════════
+//  PHRASES
+// ══════════════════════════════════════
+function renderPhrases(){
+  const sits=Object.keys(PHRASES);
+  document.getElementById('stabs').innerHTML=sits.map((s,i)=>`<button class="stab${i===0?' active':''}" onclick="setSit(${i},this)">${s}</button>`).join('');
+  renderPlist(0);
+}
+function setSit(i,btn){
+  document.querySelectorAll('.stab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlist(i);
+}
+function renderPlist(i){
+  const sits=Object.keys(PHRASES);
+  document.getElementById('plist').innerHTML=PHRASES[sits[i]].map(p=>`
+    <div class="pi">
+      <div class="pi-en">"${p.en}"</div>
+      <div class="pi-zh">${p.zh}</div>
+      <div class="pi-note">💡 ${p.note}</div>
+      <div class="pi-actions">
+        <button class="btn btn-ghost btn-sm" onclick="speak('${esc(p.en)}')">🔊 聆聽</button>
+        <button class="copy-btn" onclick="copyT('${esc(p.en)}',this)">複製</button>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════════════════════════════════
+//  READING
+// ══════════════════════════════════════
+function renderReading(){
+  document.getElementById('anav').innerHTML=ARTICLES.map((a,i)=>`<button class="abtn${i===0?' active':''}" onclick="loadArt(${i},this)">${a.title.substring(0,32)+(a.title.length>32?'...':'')}<small>${a.meta.level}</small></button>`).join('');
+  loadArt(0,document.querySelector('.abtn'));
+}
+function loadArt(i,btn){
+  quizAnswered={};
+  document.querySelectorAll('.abtn').forEach(b=>b.classList.remove('active'));
+  btn?.classList.add('active');
+  const art=ARTICLES[i];
+  document.getElementById('art-title').textContent=art.title;
+  document.getElementById('art-meta').innerHTML=`<span>📰 ${art.meta.source}</span><span>📊 ${art.meta.level}</span><span>📝 ${art.meta.words}</span>`;
+  let body=art.body.replace(/<w en="([^"]+)" zh="([^"]+)">(.*?)<\/w>/g,(m,en,zh,txt)=>
+    `<span class="cw" onmouseenter="showPop(event,'${esc(en)}','${esc(zh)}')" onmouseleave="hidePop()">${txt}</span>`);
+  body='<p>'+body.split('\n\n').join('</p><p>')+'</p>';
+  document.getElementById('art-body').innerHTML=body;
+  document.getElementById('qsec').innerHTML=`<h3>📝 閱讀測驗 Comprehension Quiz</h3>`+
+    art.quiz.map((q,qi)=>`<div class="qq" id="qq-${qi}"><p>${qi+1}. ${q.q}</p><div class="qopts">${q.opts.map((o,oi)=>`<label><input type="radio" name="q${qi}" value="${oi}" onchange="quizAns(${qi},${oi})"> ${o}</label>`).join('')}</div></div>`).join('')+
+    `<div id="qresult"></div><button class="btn btn-ghost btn-sm" onclick="submitQuiz(${i})" style="margin-top:10px;">提交答案 Submit</button>`;
+}
+function showPop(e,en,zh){
+  const p=document.getElementById('wpop');
+  p.innerHTML=`<strong>${en}</strong><span>${zh}</span>`;
+  p.style.display='block';
+  p.style.left=Math.min(e.clientX,window.innerWidth-230)+'px';
+  p.style.top=(e.clientY+16)+'px';
+}
+function hidePop(){document.getElementById('wpop').style.display='none';}
+function quizAns(qi,oi){quizAnswered[qi]=oi;}
+function submitQuiz(ai){
+  const art=ARTICLES[ai];
+  let score=0;
+  art.quiz.forEach((q,qi)=>{
+    const sel=quizAnswered[qi];
+    document.querySelectorAll(`#qq-${qi} label`).forEach((l,oi)=>{
+      l.classList.remove('correct','wrong');
+      if(oi===q.ans)l.classList.add('correct');
+      else if(oi===sel&&sel!==q.ans)l.classList.add('wrong');
+      l.querySelector('input').disabled=true;
+    });
+    if(sel===q.ans)score++;
+  });
+  const pct=Math.round(score/art.quiz.length*100);
+  const r=document.getElementById('qresult');
+  r.style.display='block';
+  r.style.background=pct===100?'var(--green-bg)':pct>=66?'var(--gold-bg)':'var(--red-bg)';
+  r.style.color=pct===100?'#1a5c3a':pct>=66?'#6b4c10':'#8b1a1a';
+  r.style.padding='12px 16px';r.style.borderRadius='8px';r.style.fontWeight='600';r.style.fontSize='13px';r.style.marginTop='12px';
+  r.textContent=`${pct===100?'🎉':'📊'} 得分：${score}/${art.quiz.length} (${pct}%) — ${pct===100?'完美！Perfect!':pct>=66?'不錯！Good job!':'繼續加油 Keep practicing!'}`;
+}
+
+// ══════════════════════════════════════
+//  VOCAB QUIZ (Fill-in-blank)
+// ══════════════════════════════════════
+function setQMode(m,btn){
+  vqMode=m;
+  document.querySelectorAll('.qm-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  startVQ();
+}
+function startVQ(){
+  let pool=VOCAB;
+  if(vqMode==='fav') pool=VOCAB.filter(v=>favs.includes(v.en));
+  else if(vqMode!=='all') pool=VOCAB.filter(v=>v.cat===vqMode);
+  if(pool.length===0){pool=VOCAB;}
+  pool=[...pool].sort(()=>Math.random()-.5).slice(0,15);
+  vqCards=pool; vqIdx=0; vqCorrect=0; vqWrong=0; vqChecked=false;
+  document.getElementById('vq-done').style.display='none';
+  document.getElementById('vq-card').style.display='block';
+  document.getElementById('vq-stats').style.display='flex';
+  document.getElementById('vq-c').textContent='0';
+  document.getElementById('vq-w').textContent='0';
+  loadVQCard();
+}
+function loadVQCard(){
+  if(vqIdx>=vqCards.length){showVQDone();return;}
+  const v=vqCards[vqIdx];
+  vqChecked=false;
+  const pct=Math.round(vqIdx/vqCards.length*100);
+  document.getElementById('vq-fill').style.width=pct+'%';
+  document.getElementById('vq-lbl').textContent=`${vqIdx} / ${vqCards.length}`;
+  document.getElementById('vq-cat').textContent=`${catLabel(v.cat)} — ${v.cat==='m'?'🧱':v.cat==='c'?'🔨':v.cat==='cm'?'💼':v.cat==='sf'?'💡':v.cat==='co'?'🎨':'🏠'}`;
+  document.getElementById('vq-zh').textContent=`中文：${v.zh}`;
+  // Create sentence with blank
+  const blankSentence=v.ex.replace(new RegExp(v.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i'),'_______');
+  document.getElementById('vq-sent').textContent=blankSentence;
+  const inp=document.getElementById('vq-inp');
+  inp.value='';
+  inp.className='vq-input';
+  inp.disabled=false;
+  inp.placeholder='輸入英文單字… type the word';
+  inp.focus();
+  document.getElementById('vq-hint').textContent=`提示 Hint：${v.en.length} 個字母，開頭是 "${v.en[0].toUpperCase()}"`;
+  const fb=document.getElementById('vq-fb');
+  fb.style.display='none';
+  document.getElementById('vq-btns').innerHTML=`<button class="btn btn-primary" onclick="checkVQ()">確認 Check</button><button class="btn btn-ghost" onclick="skipVQ()">跳過 Skip →</button>`;
+}
+function checkVQ(){
+  if(vqChecked)return;
+  const v=vqCards[vqIdx];
+  const inp=document.getElementById('vq-inp');
+  const ans=inp.value.trim().toLowerCase();
+  const correct=v.en.toLowerCase();
+  const isOk=ans===correct||correct.includes(ans)&&ans.length>=correct.length-2&&ans.length>3;
+  vqChecked=true;
+  inp.disabled=true;
+  const fb=document.getElementById('vq-fb');
+  fb.style.display='block';
+  if(isOk){
+    vqCorrect++;
+    inp.className='vq-input correct-input';
+    fb.className='vq-feedback ok';
+    fb.innerHTML=`✅ 正確！正確答案：<strong>${v.en}</strong>`;
+    speak(v.en);
+  } else {
+    vqWrong++;
+    inp.className='vq-input wrong-input';
+    fb.className='vq-feedback ng';
+    fb.innerHTML=`❌ 答案是：<strong>${v.en}</strong>　（${v.zh}）`;
+  }
+  document.getElementById('vq-c').textContent=vqCorrect;
+  document.getElementById('vq-w').textContent=vqWrong;
+  document.getElementById('vq-btns').innerHTML=`<button class="btn btn-primary" onclick="nextVQ()">下一題 Next →</button>`;
+}
+function skipVQ(){vqWrong++;document.getElementById('vq-w').textContent=vqWrong;vqIdx++;loadVQCard();}
+function nextVQ(){vqIdx++;loadVQCard();}
+function showVQDone(){
+  document.getElementById('vq-card').style.display='none';
+  document.getElementById('vq-fill').style.width='100%';
+  document.getElementById('vq-lbl').textContent=`${vqCards.length} / ${vqCards.length}`;
+  const d=document.getElementById('vq-done');
+  d.style.display='block';
+  const pct=Math.round(vqCorrect/(vqCorrect+vqWrong)*100)||0;
+  document.getElementById('vq-done-msg').textContent=`答對 ${vqCorrect} 題 / 共 ${vqCards.length} 題（${pct}%）${pct>=80?'🎉 非常好！':pct>=60?'👍 不錯！':'💪 繼續練習！'}`;
+}
+
+// ══════════════════════════════════════
+//  DIALOGUE
+// ══════════════════════════════════════
+function initDlg(){
+  document.getElementById('scene-picker').innerHTML=DIALOGUES.map((d,i)=>`<button class="scene-btn${i===0?' active':''}" onclick="loadScene(${i},this)"><span>${d.title}</span><small>${d.desc.split('|')[1]?.trim()||''}</small></button>`).join('');
+  loadScene(0,document.querySelector('.scene-btn'));
+}
+function loadScene(i,btn){
+  dlgScene=i; dlgTurn=0; dlgBest=0; dlgOk=0; dlgAvoid=0;
+  document.querySelectorAll('.scene-btn').forEach(b=>b.classList.remove('active'));
+  btn?.classList.add('active');
+  const d=DIALOGUES[i];
+  document.getElementById('dlg-title').textContent=d.title;
+  document.getElementById('dlg-desc').textContent=d.desc;
+  document.getElementById('dlg-chat').innerHTML='';
+  document.getElementById('dlg-feedback').style.display='none';
+  document.getElementById('dlg-next').style.display='none';
+  document.getElementById('dlg-done').style.display='none';
+  document.getElementById('dlg-options').style.display='flex';
+  document.getElementById('dlg-score').style.display='flex';
+  updateDlgScore();
+  advanceDlg();
+}
+function advanceDlg(){
+  const d=DIALOGUES[dlgScene];
+  if(dlgTurn>=d.turns.length){endDlg();return;}
+  const t=d.turns[dlgTurn];
+  if(t.role==='client'){
+    addMsg('client','🧑‍💼',t.text,t.zh);
+    dlgTurn++;
+    if(dlgTurn<d.turns.length&&d.turns[dlgTurn].role==='user') showOptions(d.turns[dlgTurn]);
+    else if(dlgTurn>=d.turns.length) endDlg();
+  }
+}
+function addMsg(role,avatar,text,zh){
+  const chat=document.getElementById('dlg-chat');
+  const div=document.createElement('div');
+  div.className=`msg ${role==='client'?'client':'user-msg'}`;
+  div.innerHTML=`<div class="msg-avatar">${avatar}</div><div><div class="msg-bubble">${text}</div>${zh?`<div class="msg-label">${zh}</div>`:''}</div>`;
+  chat.appendChild(div);
+  chat.scrollTop=chat.scrollHeight;
+}
+function showOptions(turn){
+  const opts=document.getElementById('dlg-options');
+  opts.innerHTML=`<div id="dlg-options-label">💬 你會怎麼說？（${turn.prompt}）</div>`+
+    turn.options.map((o,i)=>`<button class="opt-btn" onclick="pickOpt(${i})">${o.text}</button>`).join('');
+}
+function pickOpt(i){
+  const d=DIALOGUES[dlgScene];
+  const turn=d.turns[dlgTurn];
+  const opt=turn.options[i];
+  // disable all
+  document.querySelectorAll('.opt-btn').forEach((b,bi)=>{
+    b.disabled=true;
+    if(bi===i) b.classList.add(opt.quality==='best'?'best':opt.quality==='ok'?'ok':'avoid');
+  });
+  // add user message
+  addMsg('user-msg','👤',opt.text,'');
+  // show feedback
+  const fb=document.getElementById('dlg-feedback');
+  fb.className=`dlg-feedback ${opt.quality}`;
+  fb.textContent=opt.feedback;
+  fb.style.display='block';
+  // score
+  if(opt.quality==='best')dlgBest++;
+  else if(opt.quality==='ok')dlgOk++;
+  else dlgAvoid++;
+  updateDlgScore();
+  dlgTurn++;
+  document.getElementById('dlg-options').style.display='none';
+  document.getElementById('dlg-next').style.display='block';
+}
+function dlgNext(){
+  document.getElementById('dlg-feedback').style.display='none';
+  document.getElementById('dlg-next').style.display='none';
+  document.getElementById('dlg-options').style.display='flex';
+  advanceDlg();
+}
+function updateDlgScore(){
+  document.getElementById('sc-best').textContent=dlgBest;
+  document.getElementById('sc-ok').textContent=dlgOk;
+  document.getElementById('sc-avoid').textContent=dlgAvoid;
+}
+function endDlg(){
+  document.getElementById('dlg-options').style.display='none';
+  document.getElementById('dlg-next').style.display='none';
+  const total=dlgBest+dlgOk+dlgAvoid;
+  const pct=total>0?Math.round(dlgBest/total*100):0;
+  const done=document.getElementById('dlg-done');
+  done.style.display='block';
+  document.getElementById('dlg-done-title').textContent=`對話結束 — 你的表現`;
+  document.getElementById('dlg-done-msg').textContent=`最佳回應 ${dlgBest}/${total} 次（${pct}%）${pct>=80?'🎉 溝通能力優秀！':pct>=60?'👍 溝通良好，繼續練習！':'💪 建議多練幾次，注意回應的完整性！'}`;
+}
+function restartDlg(){
+  loadScene(dlgScene,document.querySelectorAll('.scene-btn')[dlgScene]);
+}
+
+// ══════════════════════════════════════
+//  PROPOSAL
+// ══════════════════════════════════════
+function renderProposal(){
+  document.getElementById('pmenu').innerHTML=PROPOSALS.map((p,i)=>`<div class="pm-item${i===0?' active':''}" onclick="loadProp(${i},this)">${p.title}<small>${p.sub}</small></div>`).join('');
+  loadProp(0,document.querySelector('.pm-item'));
+}
+function loadProp(i,btn){
+  document.querySelectorAll('.pm-item').forEach(b=>b.classList.remove('active'));
+  btn?.classList.add('active');
+  const p=PROPOSALS[i];
+  document.getElementById('pc').innerHTML=`<h3>${p.title}</h3><p class="ps-sub">${p.sub}</p>
+    <div class="tb"><p>${p.tpl.replace(/\n/g,'<br>')}</p></div>
+    <div class="p-actions">
+      <button class="btn btn-primary" onclick="genProp()">✨ 產出段落 Generate</button>
+      <button class="btn btn-ghost" onclick="copyOutput()">📋 複製 Copy</button>
+      <button class="btn btn-ghost" onclick="speak(document.getElementById('pout').textContent)">🔊 朗讀</button>
+    </div>
+    <div id="pout"></div>`;
+}
+function genProp(){
+  const txt=document.querySelector('.tb').innerText;
+  const out=document.getElementById('pout');
+  out.textContent=txt;
+  out.style.display='block';
+}
+function copyOutput(){
+  const el=document.getElementById('pout');
+  if(!el||!el.textContent){showToast('請先點擊「產出段落」');return;}
+  navigator.clipboard.writeText(el.textContent).then(()=>showToast('✅ 已複製到剪貼板'));
+}
+
+// ══════════════════════════════════════
+//  PRONUNCIATION
+// ══════════════════════════════════════
+function renderPronun(){
+  document.getElementById('pron-list').innerHTML=PRONUN.map((p,i)=>`
+    <div class="pron-item">
+      <div>
+        <div class="pron-en">${p.en}</div>
+        <div class="pron-ipa">${p.ipa}</div>
+        <div class="pron-zh">${p.zh}</div>
+        <div class="pron-tip">💡 ${p.tip}</div>
+      </div>
+      <div class="pron-actions">
+        <button class="listen-btn" onclick="speak('${esc(p.en)}')">🔊 聆聽</button>
+        <button class="rec-btn" id="rec-${i}" onclick="toggleRec(${i},'${esc(p.en)}')">🎤 錄音</button>
+        <span id="rscore-${i}"></span>
+      </div>
+    </div>`).join('');
+}
+let activeRec=null, activeRecIdx=-1;
+function toggleRec(i,word){
+  if(activeRecIdx===i){stopRec(i);return;}
+  if(activeRecIdx!==-1)stopRec(activeRecIdx);
+  if(!('webkitSpeechRecognition' in window||'SpeechRecognition' in window)){showToast('⚠️ 請使用 Chrome 瀏覽器');return;}
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  const r=new SR();
+  r.lang='en-US';r.interimResults=false;r.maxAlternatives=1;
+  const btn=document.getElementById(`rec-${i}`);
+  btn.classList.add('recording');btn.textContent='⏹ 停止';
+  activeRecIdx=i;activeRec=r;
+  r.onresult=e=>{
+    const said=e.results[0][0].transcript.toLowerCase().trim();
+    const target=word.toLowerCase().trim();
+    let q=said===target?'g':said.includes(target.split(' ')[0])?'y':'r';
+    document.getElementById(`rscore-${i}`).innerHTML=`<span class="sbadge ${q}">${q==='g'?'✅ 準確':q==='y'?'🟡 接近':'🔴 再試試'}</span>`;
+  };
+  r.onend=()=>stopRec(i);
+  r.onerror=()=>{showToast('⚠️ 無法啟動麥克風');stopRec(i);};
+  r.start();
+}
+function stopRec(i){
+  try{activeRec?.stop();}catch(e){}
+  activeRec=null;
+  const btn=document.getElementById(`rec-${i}`);
+  if(btn){btn.classList.remove('recording');btn.textContent='🎤 錄音';}
+  activeRecIdx=-1;
+}
+
+// ══════════════════════════════════════
+//  UTILS
+// ══════════════════════════════════════
+function speak(t){
+  if(!('speechSynthesis' in window)){showToast('⚠️ 此瀏覽器不支援語音');return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(t);
+  u.lang='en-US';u.rate=0.85;
+  window.speechSynthesis.speak(u);
+}
+function copyT(text,btn){
+  navigator.clipboard.writeText(text).then(()=>{btn.textContent='✓ 已複製';setTimeout(()=>btn.textContent='複製',2000);});
+}
+function showToast(m){
+  const t=document.getElementById('toast');
+  t.textContent=m;t.style.display='block';
+  setTimeout(()=>t.style.display='none',2500);
+}
+function esc(s){return s.replace(/\\/g,'\\\\').replace(/'/g,"\\'");}
+
+// ══ INIT ══
+renderV();
+renderPhrases();
+renderReading();
+renderProposal();
+renderPronun();
+
+// ══ PWA Service Worker 註冊 ══
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('✅ SW registered:', reg.scope))
+      .catch(err => console.log('SW error:', err));
+  });
+}
+</script>
+</body>
+</html>

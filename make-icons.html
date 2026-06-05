@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head><title>圖示產生器</title></head>
+<body>
+<canvas id="c192" width="192" height="192" style="display:none"></canvas>
+<canvas id="c512" width="512" height="512" style="display:none"></canvas>
+<p>點擊按鈕產生並下載圖示</p>
+<button onclick="makeIcons()">產生圖示（icon-192.png + icon-512.png）</button>
+<script>
+function drawIcon(canvas) {
+  const ctx = canvas.getContext('2d');
+  const s = canvas.width;
+  const r = s * 0.18;
+  // 背景
+  ctx.fillStyle = '#1c2b3a';
+  roundRect(ctx, 0, 0, s, s, r);
+  ctx.fill();
+  // 大字 🏛
+  ctx.font = `bold ${s*0.5}px serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('🏛', s/2, s*0.38);
+  // 小字 DE
+  ctx.font = `bold ${s*0.16}px -apple-system,sans-serif`;
+  ctx.fillStyle = '#4a8ab5';
+  ctx.fillText('DESIGN ENG', s/2, s*0.76);
+}
+function roundRect(ctx, x, y, w, h, r) {
+  ctx.beginPath();
+  ctx.moveTo(x+r, y);
+  ctx.lineTo(x+w-r, y);
+  ctx.quadraticCurveTo(x+w, y, x+w, y+r);
+  ctx.lineTo(x+w, y+h-r);
+  ctx.quadraticCurveTo(x+w, y+h, x+w-r, y+h);
+  ctx.lineTo(x+r, y+h);
+  ctx.quadraticCurveTo(x, y+h, x, y+h-r);
+  ctx.lineTo(x, y+r);
+  ctx.quadraticCurveTo(x, y, x+r, y);
+  ctx.closePath();
+}
+function makeIcons() {
+  ['192','512'].forEach(size => {
+    const canvas = document.getElementById('c'+size);
+    drawIcon(canvas);
+    const a = document.createElement('a');
+    a.download = `icon-${size}.png`;
+    a.href = canvas.toDataURL('image/png');
+    a.click();
+  });
+  alert('✅ 已下載 icon-192.png 和 icon-512.png！\n請把這兩個檔案放進 design-english-pro 資料夾。');
+}
+</script>
+</body>
+</html>
